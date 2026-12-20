@@ -1,5 +1,7 @@
 # Convert Everything
 
+> **Disclaimer:** This project is 100% vibe-coded using AI. Use at your own risk.
+
 Convert Everything is a Windows x64 file converter, PDF editor and YouTube downloader. It converts static JPEG, PNG and WebP, supports four audio and video profiles, and exports DOCX and ODT as PDF through LibreOffice. The installer includes the runtime, media tools, PDF engine, YouTube download tools, codecs and fonts. Install LibreOffice separately for document export.
 
 | Source | Output | Profile |
