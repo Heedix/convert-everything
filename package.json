@@ -1,0 +1,45 @@
+{
+  "name": "convert-everything",
+  "productName": "Convert Everything",
+  "version": "0.6.0",
+  "description": "Convert files and edit PDFs locally on your desktop.",
+  "author": "Convert Everything",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && electron-vite build",
+    "start": "electron-vite preview",
+    "prepare:media": "powershell.exe -NoProfile -NonInteractive -File scripts/prepare-media.ps1",
+    "prepare:pdf": "powershell.exe -NoProfile -NonInteractive -File scripts/prepare-pdf.ps1",
+    "prepare:youtube": "powershell.exe -NoProfile -NonInteractive -File scripts/prepare-youtube.ps1",
+    "dist:win": "npm run prepare:media && npm run prepare:pdf && npm run prepare:youtube && npm run build && electron-builder --win nsis --x64",
+    "test:desktop": "node scripts/smoke-desktop.mjs"
+  },
+  "dependencies": {
+    "saxes": "6.0.0",
+    "sharp": "0.35.5",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource/space-mono": "^5.2.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/yauzl": "3.4.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "electron-vite": "5.0.0",
+    "pdfjs-dist": "6.5.438",
+    "playwright-core": "1.65.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^6.4.0",
+    "vitest": "^3.2.4"
+  },
+  "private": true
+}

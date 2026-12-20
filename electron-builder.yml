@@ -1,0 +1,65 @@
+appId: app.converteverything.desktop
+productName: Convert Everything
+directories:
+  output: release/${version}
+files:
+  - out/**/*
+  - package.json
+asar: true
+asarUnpack:
+  - node_modules/sharp/**/*
+  - node_modules/@img/**/*
+npmRebuild: false
+extraResources:
+  - from: node_modules/pdfjs-dist
+    to: pdfjs
+    filter:
+      - LICENSE
+      - cmaps/**/*
+      - standard_fonts/**/*
+      - wasm/jbig2.wasm
+      - wasm/openjpeg.wasm
+      - wasm/qcms_bg.wasm
+      - wasm/LICENSE*
+  - from: vendor/qpdf
+    to: qpdf
+    filter:
+      - bin/**/*
+      - LICENSE.txt
+  - from: build/qpdf-LICENSE.txt
+    to: qpdf/APACHE-2.0.txt
+  - from: vendor/ffmpeg
+    to: ffmpeg
+    filter:
+      - bin/**/*
+      - LICENSE.txt
+  - from: build/ffmpeg-notice.txt
+    to: ffmpeg/NOTICE.txt
+  - from: build/ffmpeg-COPYING.GPLv3.txt
+    to: ffmpeg/COPYING.GPLv3.txt
+  - from: vendor/youtube
+    to: youtube
+    filter:
+      - "**/*"
+  - from: node_modules/@fontsource-variable/dm-sans/LICENSE
+    to: licenses/DM-Sans.txt
+  - from: node_modules/@fontsource/space-mono/LICENSE
+    to: licenses/Space-Mono.txt
+  - from: node_modules/react/LICENSE
+    to: licenses/React.txt
+  - from: node_modules/react-dom/LICENSE
+    to: licenses/React-DOM.txt
+  - from: node_modules/scheduler/LICENSE
+    to: licenses/Scheduler.txt
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  # Preserve the first prototype's Windows installation identity across the product rename.
+  guid: 64f895f3-6a9f-540a-ab29-fe79d0ba9b70
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: Convert-Everything-Setup-${version}-${arch}.${ext}
