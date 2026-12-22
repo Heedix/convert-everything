@@ -1,0 +1,73 @@
+Convert Everything 0.7.0 — software licenses and source code
+==========================================================
+
+Convert Everything is licensed under the GNU General Public License, version 3
+(GPL-3.0-only). The full license is in Convert-Everything-GPL-3.0.txt.
+The application's corresponding source, lockfile, build and installation
+scripts are available at https://github.com/Heedix/convert-everything.
+
+Source code accompanying the Windows installer
+----------------------------------------------
+For each published version, its GitHub release includes a corresponding
+third-party source archive, source and dependency references, and the original
+FFmpeg archive used to build the installer. Download the source at no charge:
+https://github.com/Heedix/convert-everything/releases
+See SOURCE_DISTRIBUTION.md for instructions to obtain the referenced sources.
+
+The programs and libraries below retain their respective licenses. Their
+copyright and licensing notices are distributed with the installer.
+
+FFmpeg and ffprobe — LGPL-3.0-or-later
+------------------------------------
+Convert Everything uses FFmpeg and ffprobe as separate executables. They are
+linked to the supplied FFmpeg DLLs. Copyright (c) the FFmpeg developers.
+See ../ffmpeg/NOTICE.txt, LICENSE.txt and COPYING.GPLv3.txt.
+Additional upstream native-library licenses are in native-license-notices.txt.
+Source: https://github.com/FFmpeg/FFmpeg/tree/7b146437302f8fa39c94e26a088cc1b9ca0483fc
+Build scripts and pinned library sources:
+https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/ffcad35d070bd4931eca7d11357d5bf17a106f5a
+
+yt-dlp 2026.12.12 — GPL-3.0-or-later binary distribution
+------------------------------------------------------
+The yt-dlp Windows PyInstaller distribution includes components under several
+licenses. The yt-dlp project publishes its own code under the Unlicense and
+the bundled executable as a whole under GPLv3 or later.
+The original third-party licensing texts are in
+../youtube/_internal/THIRD_PARTY_LICENSES.txt.
+Source and binary build scripts: https://github.com/yt-dlp/yt-dlp/tree/86991dfea6bcfd83eb25c29579026f60460aed13
+Release source archive: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12
+Python 3.14.11 source: https://www.python.org/downloads/release/python-31411/
+
+Deno 2.9.9 — MIT and third-party licenses
+---------------------------------------
+See ../youtube/Deno-LICENSE.md. The official source release contains its
+dependency lockfile and attribution information.
+Source: https://github.com/denoland/deno/releases/tag/v2.9.9
+
+QPDF 12.4.3 — Apache-2.0
+-----------------------
+See ../qpdf/LICENSE.txt and ../qpdf/APACHE-2.0.txt.
+Source: https://github.com/qpdf/qpdf/releases/tag/v12.4.3
+
+sharp 0.35.5 and libvips 8.18.7 — Apache-2.0 and LGPL-3.0-or-later
+-----------------------------------------------------------------
+See npm-licenses.txt, sharp-libvips-notices.md and sharp-libvips-versions.json
+for the accompanying third-party library license types and exact versions.
+The LGPL texts are in libvips-LGPL-2.1.txt and LGPL-3.0.txt.
+Source: https://github.com/lovell/sharp/tree/51a990faa26ade5586a4934ac9673c98d8893326
+Source: https://github.com/libvips/libvips/tree/24ad4d042940e6bf99a68871ba886ca8847c9c82
+Build scripts: https://github.com/lovell/sharp-libvips/tree/v1.3.4
+Windows build scripts: https://github.com/libvips/build-win64-mxe/tree/ef19ca09af2453d127453d677c849ccb37cf5694
+MXE recipes: https://github.com/kleisauke/mxe/tree/c36160b231e66e1cbe032ed54aef7617e8b259da
+
+The FFmpeg programs and libvips DLLs may be replaced with compatible builds.
+Reverse engineering to debug modifications to LGPL components is permitted.
+
+Electron, Chromium, PDF.js, React, fonts, and other npm components
+------------------------------------------------------------------
+Electron and Chromium license texts accompany the application executable.
+PDF.js and the licenses for its fonts, CMaps and WASM components accompany
+the resources in ../pdfjs/. The npm-licenses.txt file includes license texts
+and source repositories for the packaged npm dependencies, including the
+renderer libraries and fonts. Individual licenses remain beside the components
+where supplied by their upstream distributions.

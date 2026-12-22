@@ -125,8 +125,23 @@ export interface Snapshot {
 }
 export interface JobRequest { fileId: string; settings: ConversionSettings }
 
+export type UpdateStatus =
+  | { status: 'unavailable' | 'idle' | 'checking' | 'current' }
+  | { status: 'available' | 'installing'; version: string }
+  | { status: 'downloading'; version: string; percent: number }
+  | { status: 'downloaded'; version: string; error?: string }
+  | { status: 'error'; error: string }
+
+export type UpdateState = UpdateStatus & { currentVersion: string }
+
 export interface ConvertEverythingAPI {
   getState(): Promise<Snapshot>
+  getUpdateState(): Promise<UpdateState>
+  openLicenses(): Promise<void>
+  checkForUpdates(): Promise<void>
+  downloadUpdate(): Promise<void>
+  installUpdate(): Promise<void>
+  onUpdateState(listener: (state: UpdateState) => void): () => void
   pickFiles(pdfOnly?: boolean): Promise<void>
   addDroppedFiles(files: File[]): Promise<void>
   chooseImportFolder(): Promise<FolderPreview | null>

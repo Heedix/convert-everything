@@ -4,6 +4,8 @@
 
 Convert Everything is a Windows x64 file converter, PDF editor and YouTube downloader. It converts static JPEG, PNG and WebP, supports four audio and video profiles, and exports DOCX and ODT as PDF through LibreOffice. The installer includes the runtime, media tools, PDF engine, YouTube download tools, codecs and fonts. Install LibreOffice separately for document export.
 
+Convert Everything is free software under the [GNU General Public License, version 3](LICENSE). The application's source is available in this repository. The installer also provides a **Licenses** button and ships the licenses of its third-party components. [Third-party notices and source links](THIRD_PARTY_NOTICES.txt)
+
 | Source | Output | Profile |
 | --- | --- | --- |
 | WAV | MP3 | LAME variable bitrate |
@@ -14,7 +16,7 @@ Convert Everything is a Windows x64 file converter, PDF editor and YouTube downl
 
 ## Use the desktop app
 
-1. Run `release/0.6.0/Convert-Everything-Setup-0.6.0-x64.exe` and open Convert Everything.
+1. Run `release/0.7.0/Convert-Everything-Setup-0.7.0-x64.exe` or download the installer from [GitHub Releases](https://github.com/Heedix/convert-everything/releases), then open Convert Everything.
 2. Drop files into the window, choose **Browse files**, or use **Import folder**. The queue shows each detected format and displays media duration when available.
 3. Choose a batch output or override it for individual files. In a mixed batch, check the output shown on each row. JPEG and WebP offer a quality setting, and JPEG also offers a background color for transparency.
 4. Choose an output folder and start conversion. For a single conversion, **Save as…** opens the Windows save dialog so you can also choose the filename. Jobs run one at a time, and media jobs show a percentage when the duration is known. Use the stop button to cancel a queued or running job, or the File Explorer button to reveal a finished file.
@@ -24,6 +26,14 @@ Convert Everything applies EXIF orientation, preserves alpha in PNG and WebP, an
 **Import folder** shows supported filename candidates before adding them to the queue. Select **Include subfolders** to scan recursively. The preview skips filesystem links and shows paths relative to the chosen folder. File contents are checked as candidates enter the queue.
 
 Install LibreOffice to enable PDF conversion, then use **Check again** in the app. A portable or nonstandard installation can be selected at launch by setting `CONVERT_EVERYTHING_SOFFICE` to the absolute path to its `soffice.com` or `soffice.exe`. [LibreOffice download](https://www.libreoffice.org/download/)
+
+## Update the app
+
+Starting with version 0.7.0, installed Windows copies check for a newer stable GitHub release on startup. You can also use **Check for updates** below the workspace tabs. Select **Download update** to download and verify the installer, then select **Restart & install** after any queued jobs finish. The app closes, installs the update and reopens automatically. File conversion and PDF editing remain available offline if an update check fails.
+
+The initial unsigned setup verifies update downloads using the SHA-512 checksum provided by GitHub release metadata. A future code-signed build can additionally enforce the Windows publisher signature. Windows may show a SmartScreen warning for the unsigned setup.
+
+To enable in-app updates on a copy installed before 0.7.0, download and install version 0.7.0 or a newer release manually once.
 
 ## Edit PDFs
 
@@ -44,7 +54,7 @@ The Windows installer includes [yt-dlp 2026.12.12](https://github.com/yt-dlp/yt-
 
 ## Build and verify
 
-Use Windows x64, Node.js 22.13 or newer, and npm. The first development build needs internet access to fetch packages, Electron, the installer tools, and the pinned FFmpeg and QPDF archives.
+Use Windows x64, Node.js 22.13+ (22.x) or 24 LTS, and npm. The first development build needs internet access to fetch packages, Electron, the installer tools, and the pinned FFmpeg and QPDF archives.
 
 ```powershell
 npm ci
@@ -60,15 +70,35 @@ To run the tests, build the installer and exercise the packaged executable:
 npm test
 npm run dist:win
 npm run test:desktop
+npm run test:updates
 ```
 
 The desktop smoke test uses temporary fixtures and a fresh profile. It checks PDF edits, image and media conversion, progress, cancellation, folder previews, nested import and document export with the renderer offline. On a system without LibreOffice it checks the installation guidance. The default test supplies paths at the dialog boundary. On Windows, `npm run test:desktop -- --native-dialogs` drives the actual file and folder pickers. To test an installed copy, pass its executable path after `npm run test:desktop --`.
 
+The update smoke test builds two Windows installers with an isolated application ID and installation directory. It serves the newer version over a temporary local update feed, tests the real download and installation, checks that the updated copy relaunches, and removes the test installation.
+
 To exercise setup and uninstall on a Windows test machine, run the following from the project directory. The script installs under the current user's temporary directory, verifies Windows registration and shortcuts, runs the offline conversion through the native pickers, then uninstalls. It checks for an existing installation before starting.
 
 ```powershell
-.\scripts\smoke-installer.ps1 -Installer .\release\0.6.0\Convert-Everything-Setup-0.6.0-x64.exe
+.\scripts\smoke-installer.ps1 -Installer .\release\0.7.0\Convert-Everything-Setup-0.7.0-x64.exe
 ```
+
+### Publish an update
+
+1. For a subsequent release, increment the version in `package.json` and `package-lock.json` (for example, run `npm version patch --no-git-tag-version`). Keep the third-party source references in sync with any updated components.
+2. Run `npm run dist:win` and `npm run dist:sources`. These commands create the installer, update metadata, and corresponding third-party source materials in `release/<version>/`.
+3. Tag the exact application source and create a GitHub release in [Heedix/convert-everything](https://github.com/Heedix/convert-everything/releases) with the matching tag `v<version>`. Ensure the tagged source includes the GPL license, lockfile, build recipes and packaging assets. An application source ZIP may be created from the matching tag using `git archive --format=zip --prefix=convert-everything-<version>/ --output=release/<version>/Convert-Everything-Source-<version>.zip v<version>`. Attach the following files from the same build before publishing the stable release.
+
+   - `Convert-Everything-Setup-<version>-x64.exe`
+   - `Convert-Everything-Setup-<version>-x64.exe.blockmap`
+   - `latest.yml`
+   - `Convert-Everything-Third-Party-Sources-<version>.zip`
+   - `Convert-Everything-Source-<version>.zip` (or the matching GitHub tag's generated source archive).
+   - The checksum-verified original FFmpeg binary ZIP identified in [FFmpeg's bundle notice](build/ffmpeg-notice.txt).
+
+The installer and `latest.yml` must match because the metadata contains the installer checksum. Keep the corresponding source archive and original FFmpeg archive accessible alongside the installer. GitHub prereleases are excluded from the app's stable update feed.
+
+For code signing, configure a valid Windows code-signing certificate or compatible signing service before running `npm run dist:win:signed`. The standard certificate configuration uses `CSC_LINK` and `CSC_KEY_PASSWORD` outside the repository. The signed build fails if no signature can be produced. Always distribute the generated `latest.yml` and blockmap alongside the final signed installer.
 
 ## File handling
 
@@ -78,6 +108,8 @@ The React renderer accesses a typed preload bridge. Electron's main process owns
 
 ## FFmpeg bundle
 
-The installer includes the pinned Windows x64 shared build of FFmpeg and ffprobe. The build reports LGPL 3.0 or later. The bundled notice identifies its checksum, release, build recipe and source revision. Keep a copy of the checksum-verified ZIP for reproducible builds because the upstream daily release is subject to retention. A cached copy can be used with `.\scripts\prepare-media.ps1 -ArchivePath <zip>`. [Bundle notice](build/ffmpeg-notice.txt)
+The installer uses the pinned Windows x64 shared build of FFmpeg and ffprobe under the LGPL 3.0 or later. The bundled notice identifies its checksum, release, immutable build recipe and source revision. The original verified ZIP accompanies the release because upstream daily builds have limited retention. A cached copy can be used with `.\scripts\prepare-media.ps1 -ArchivePath <zip>`. [Bundle notice](build/ffmpeg-notice.txt)
 
-Before public distribution, make the exact corresponding source and dependency notices available for the selected build and complete the distribution review. [FFmpeg licensing guidance](https://www.ffmpeg.org/legal.html)
+MP3 encoding uses the [LAME project](https://lame.sourceforge.io/) through FFmpeg. Its upstream licensing texts and exact source revision are included in the licensing and source materials.
+
+The source archive includes the upstream FFmpeg source and build recipes, the configured dependency revisions, the yt-dlp and Python source, the Windows binary build scripts and pinned Python dependency references, and the Deno, QPDF, sharp and libvips sources. The referenced dependency sources must remain available for the duration of binary distribution. [Source distribution instructions](SOURCE_DISTRIBUTION.md) · [FFmpeg licensing guidance](https://www.ffmpeg.org/legal.html)

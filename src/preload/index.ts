@@ -1,9 +1,19 @@
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
 import { channels } from '../shared/channels'
-import type { ConvertEverythingAPI, Snapshot } from '../shared/contracts'
+import type { ConvertEverythingAPI, Snapshot, UpdateState } from '../shared/contracts'
 
 const bridge: ConvertEverythingAPI = {
   getState: () => ipcRenderer.invoke(channels.getState),
+  getUpdateState: () => ipcRenderer.invoke(channels.getUpdateState),
+  openLicenses: () => ipcRenderer.invoke(channels.openLicenses),
+  checkForUpdates: () => ipcRenderer.invoke(channels.checkForUpdates),
+  downloadUpdate: () => ipcRenderer.invoke(channels.downloadUpdate),
+  installUpdate: () => ipcRenderer.invoke(channels.installUpdate),
+  onUpdateState: listener => {
+    const callback = (_event: Electron.IpcRendererEvent, state: UpdateState) => listener(state)
+    ipcRenderer.on(channels.updateState, callback)
+    return () => { ipcRenderer.removeListener(channels.updateState, callback) }
+  },
   pickFiles: pdfOnly => ipcRenderer.invoke(channels.pickFiles, pdfOnly),
   addDroppedFiles: files => {
     const paths = files.map(file => webUtils.getPathForFile(file)).filter(Boolean)

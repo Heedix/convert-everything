@@ -1,5 +1,17 @@
 # Convert Everything checkpoint
 
+## First public release candidate · 22 December 2026
+
+Version 0.7.0 adds check, download, and restart-to-install controls for GitHub releases. The application is licensed under GPL-3.0-only. The Windows package includes an in-app license notice, npm and native library license texts, and the original FFmpeg and yt-dlp notices. The FFmpeg bundle is the pinned Windows x64 LGPL shared build `n9.1-55-g7b14643730-20261222`.
+
+The release directory contains the installer, its blockmap and `latest.yml`, a third-party source ZIP with checksums and pinned dependency references, and the original verified FFmpeg binary archive. The third-party source and licensing directions must accompany the installer when it is published.
+
+The final Windows x64 setup is `release/0.7.0/Convert-Everything-Setup-0.7.0-x64.exe` (238,472,593 bytes). Its SHA-256 is `964430a024e1f3d993b9fc4ecb4018c82b2cb9842f98e97ef9becd85b40021e5`. Its SHA-512 and size match `latest.yml`, the packaged application files match the production build, and the installer payload's executable, application archive, updater configuration and sampled licenses matched the packaged files. The third-party source ZIP contains 54 checksum-verified upstream source and license files alongside the pinned dependency manifests.
+
+All 61 regression tests passed with the local LibreOffice QA copy. The packaged-app smoke test passed offline image and media conversion, all PDF edits, folder previews, the downloader UI and license-notice access. The isolated Windows update test installed 0.7.0, downloaded 0.7.1 using the production updater code and a local feed, installed it, and confirmed the automatic relaunch. Its Windows registration, installation directory, and test profile were subsequently cleaned up. The full npm security audit reported zero known vulnerabilities.
+
+The installer is unsigned. `npm run dist:win:signed` is available for a future build with a valid code-signing certificate or signing service. The clean native Windows installation test was intentionally deferred.
+
 ## YouTube downloads · 20 December 2026
 
 Version 0.6.0 adds a YouTube tab for downloading individual videos and Shorts as MP3 audio or MP4 video up to 1080p. The jobs share the existing queue, output folder, progress, cancellation and atomic publication logic. The installer includes yt-dlp 2026.12.12 and Deno 2.9.9 alongside FFmpeg.

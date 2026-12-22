@@ -1,0 +1,27 @@
+FFmpeg and ffprobe for Windows x64
+Copyright (c) 2000–2026 the FFmpeg developers
+
+Convert Everything runs these tools as separate executables. The tools link
+to the accompanying FFmpeg DLLs. The bundled build reports GNU Lesser General
+Public License version 3 or later. See LICENSE.txt and COPYING.GPLv3.txt.
+
+FFmpeg version: n9.1-55-g7b14643730-20261222
+Published build: ffmpeg-n9.1-55-g7b14643730-win64-lgpl-shared-9.1.zip
+SHA-256: 05e6a1318a8074f6e37cb4b83d0d45e09e4d21ee8156691c471da3a4f5cb7743
+
+Build archive and recipe:
+https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-22-12-44
+https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/ffcad35d070bd4931eca7d11357d5bf17a106f5a
+
+FFmpeg source revision:
+https://github.com/FFmpeg/FFmpeg/tree/7b146437302f8fa39c94e26a088cc1b9ca0483fc
+
+MP3 encoding uses LAME (LGPL). Project: https://lame.sourceforge.io/
+Exact LAME source: https://svn.code.sf.net/p/lame/svn/!svn/bc/7153/trunk/lame/
+The upstream LAME licensing texts are included in ../licenses/native-license-notices.txt.
+
+See ffmpeg.exe -buildconf for the build configuration. The corresponding source
+archive and pinned build/dependency recipes accompany each binary release of
+Convert Everything at https://github.com/Heedix/convert-everything/releases.
+You may replace the FFmpeg tools and DLLs with compatible builds. Reverse
+engineering for debugging modifications to LGPL components is permitted.

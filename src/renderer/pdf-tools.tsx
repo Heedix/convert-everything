@@ -259,6 +259,6 @@ export function PdfTools({ files, folder, initialFile }: PdfToolsProps) {
         </li>)}
       </ul>
     </section>}
-    <footer className="workspace-footer"><span><Icon name="lock" size={13}/> Each edit saves a new copy.</span><span className="version">Convert Everything v0.6.0</span></footer>
+    <footer className="workspace-footer"><span><Icon name="lock" size={13}/> Each edit saves a new copy.</span></footer>
   </main>
 }

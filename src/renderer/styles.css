@@ -23,7 +23,7 @@ button { transition: background-color .14s ease, border-color .14s ease, box-sha
 button:active:enabled { transform: translateY(1px); }
 button svg { flex-shrink: 0; }
 button { -webkit-user-select: none; user-select: none; }
-.app { min-height: 100vh; }
+.app { min-height: 100vh; --update-bar-height: 40px; }
 .topbar { background: #fff; border-bottom: 1px solid var(--line); }
 .topbar-inner, .workspace { width: 100%; max-width: 2400px; padding-inline: clamp(14px, 2.4vw, 52px); margin-inline: auto; }
 .topbar-inner { min-height: 65px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
@@ -32,6 +32,13 @@ button { -webkit-user-select: none; user-select: none; }
 .brand-mark { display: block; flex-shrink: 0; }
 .local-badge { display: flex; align-items: center; justify-self: end; gap: 8px; background: #f1f5e9; border: 1px solid #dfe6d2; border-radius: 99px; color: #49533d; padding: 5px 10px; font-size: 11.5px; font-weight: 640; white-space: nowrap; }
 .online-dot { width: 6px; height: 6px; border-radius: 100%; background: #839b53; }
+.update-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; min-height: var(--update-bar-height); padding: 5px clamp(14px, 2.4vw, 52px); margin-inline: auto; max-width: 2400px; border-bottom: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 12px; }
+.update-status { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.update-bar .quiet-button { display: inline-flex; align-items: center; gap: 5px; }
+.update-bar progress { width: 110px; height: 6px; accent-color: var(--purple); }
+.update-button { padding: 5px 11px; border: 1px solid var(--purple); border-radius: 6px; background: var(--purple); color: white; font-size: 12px; font-weight: 650; }
+.update-button:hover:enabled { background: #403298; }
+.update-button:disabled { border-color: #e5dfef; background: #ece9f5; color: #79718e; }
 .intro { padding: clamp(18px, 3.5vh, 36px) 0 clamp(16px, 2.6vh, 25px); }
 h1 { color: #252333; font-size: clamp(31px, 4.05vw, 53px); font-weight: 600; letter-spacing: -.065em; line-height: 1.12; }
 h1 span { color: var(--purple); }

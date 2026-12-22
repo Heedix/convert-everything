@@ -1,4 +1,5 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, session, shell } from 'electron'
+import { autoUpdater } from 'electron-updater'
 import { readFile, stat } from 'node:fs/promises'
 import { isAbsolute, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -7,10 +8,11 @@ import { FORMAT_LABELS, SOURCE_EXTENSIONS, validSettings, type JobRequest, type 
 import { findLibreOffice } from '../engine/document'
 import { outputExtension } from '../engine/output'
 import { FolderImports } from './folder-import'
+import { AppUpdates } from './app-updates'
 import { Preferences } from './preferences'
 import { Workspace } from './workspace'
 
-app.setName('Convert Everything')
+if (!app.isPackaged) app.setName('Convert Everything')
 
 let workspace: Workspace | undefined
 let preferences: Preferences | undefined
@@ -52,19 +54,43 @@ async function launch() {
     }
   }, mediaTools, soffice, join(toolBase, 'qpdf', 'bin', 'qpdf' + suffix), join(toolBase, 'youtube'))
   await desk.refreshYoutube()
+  const updates = new AppUpdates(app.getVersion(), app.isPackaged && process.platform === 'win32' ? autoUpdater : null, state => {
+    if (!quitting && !win.isDestroyed() && !win.webContents.isDestroyed()) {
+      win.webContents.send(channels.updateState, state)
+    }
+  })
+  let pendingRequests = 0
 
   function handle<Args extends unknown[]>(channel: string, action: (...args: Args) => unknown) {
-    ipcMain.handle(channel, (event, ...args) => {
+    ipcMain.handle(channel, async (event, ...args) => {
       const frame = event.senderFrame
-      if (quitting || !frame || win.isDestroyed() || event.sender !== win.webContents ||
+      if (quitting || updates.installing || !frame || win.isDestroyed() || event.sender !== win.webContents ||
           frame !== win.webContents.mainFrame || frame.url.split('#')[0] !== uiURL.href) {
         throw new Error('This request is unavailable.')
       }
-      return action(...args as Args)
+      pendingRequests++
+      try { return await action(...args as Args) }
+      finally { pendingRequests-- }
     })
   }
 
   handle(channels.getState, () => desk.snapshot())
+  handle(channels.getUpdateState, () => updates.snapshot())
+  handle(channels.openLicenses, async () => {
+    const path = app.isPackaged
+      ? join(process.resourcesPath, 'licenses', 'THIRD_PARTY_NOTICES.txt')
+      : join(app.getAppPath(), 'THIRD_PARTY_NOTICES.txt')
+    const error = await shell.openPath(path)
+    if (error) throw new Error('The license notices could not be opened.')
+  })
+  handle(channels.checkForUpdates, () => updates.check())
+  handle(channels.downloadUpdate, () => updates.download())
+  handle(channels.installUpdate, () => {
+    if (pendingRequests > 1 || desk.snapshot().files.some(file => file.status === 'queued' || file.status === 'running')) {
+      throw new Error('Wait for your current work to finish before installing the update.')
+    }
+    updates.install()
+  })
   handle(channels.pickFiles, async (pdfOnly?: boolean) => {
     const result = await dialog.showOpenDialog(win, {
       title: pdfOnly === true ? 'Add PDFs' : 'Add files', properties: ['openFile', 'multiSelections'],
@@ -139,6 +165,7 @@ async function launch() {
   })
   win.once('ready-to-show', () => win.show())
   await win.loadURL(uiURL.href)
+  void updates.check()
 }
 
 app.whenReady().then(launch).catch(error => {

@@ -14,5 +14,14 @@ yarn-error.log*
 
 .vscode/*
 
-# Project exclude paths
-/build/
+# Keep the hand-maintained packaging inputs in Git.
+/build/*
+!/build/icon.ico
+!/build/icon.svg
+!/build/ffmpeg-notice.txt
+!/build/ffmpeg-COPYING.GPLv3.txt
+!/build/qpdf-LICENSE.txt
+!/build/saxes-LICENSE.txt
+!/build/lazy-val-LICENSE.txt
+!/build/libvips-LGPL-2.1.txt
+!/build/native-license-notices.txt

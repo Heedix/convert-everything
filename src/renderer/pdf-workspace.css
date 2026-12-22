@@ -7,7 +7,7 @@
 .pdf-workspace {
   --pdf-intro-top: clamp(19px, 3.5dvh, 37px);
   --pdf-thumbnail-height: clamp(42px, 7.5dvh, 78px);
-  --pdf-stage-height: clamp(224px, calc(100dvh - var(--pdf-intro-top) - var(--pdf-thumbnail-height) - 365px), 1120px);
+  --pdf-stage-height: clamp(224px, calc(100dvh - var(--pdf-intro-top) - var(--pdf-thumbnail-height) - var(--update-bar-height) - 365px), 1120px);
 }
 .pdf-workspace > .pdf-intro { padding-block: var(--pdf-intro-top) 20px; }
 .pdf-workspace-grid { display: grid; grid-template-columns: clamp(143px, 13vw, 260px) minmax(0, 1fr) clamp(205px, 24vw, 360px); align-items: start; gap: clamp(10px, 1.3vw, 24px); }
@@ -21,7 +21,7 @@
 .pdf-add-button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 35px; width: 100%; padding: 5px 8px; border: 1px solid #ddd6ed; border-radius: 7px; background: #f8f6ff; color: #433080; font-weight: 650; white-space: nowrap; }
 .pdf-add-button:hover:enabled { background: #f0eafa; }
 .pdf-add-button:disabled { opacity: .6; }
-.pdf-library-list { display: grid; gap: 4px; padding: 0; margin: 10px 0 0; list-style: none; max-height: clamp(220px, calc(100dvh - 305px), 860px); overflow: auto; }
+.pdf-library-list { display: grid; gap: 4px; padding: 0; margin: 10px 0 0; list-style: none; max-height: clamp(220px, calc(100dvh - var(--update-bar-height) - 305px), 860px); overflow: auto; }
 .pdf-library-file { display: flex; align-items: center; gap: 8px; text-align: left; width: 100%; min-width: 0; padding: 6px 5px; border: 1px solid transparent; border-radius: 7px; background: transparent; }
 .pdf-library-file:hover { background: #f6f3fa; }
 .pdf-library-file[aria-current="true"] { border-color: #dfd6f3; background: #f3effc; }

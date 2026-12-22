@@ -1,6 +1,12 @@
 export const channels = {
   state: 'convert-everything:state',
   getState: 'convert-everything:get-state',
+  updateState: 'convert-everything:update-state',
+  getUpdateState: 'convert-everything:get-update-state',
+  openLicenses: 'convert-everything:open-licenses',
+  checkForUpdates: 'convert-everything:check-for-updates',
+  downloadUpdate: 'convert-everything:download-update',
+  installUpdate: 'convert-everything:install-update',
   pickFiles: 'convert-everything:pick-files',
   addDroppedFiles: 'convert-everything:add-dropped-files',
   chooseImportFolder: 'convert-everything:choose-import-folder',

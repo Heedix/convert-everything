@@ -9,6 +9,7 @@ import { compressionSavings, fileOptions, formatDuration, formatSize, profileDes
 import { FolderImport } from './folder-import'
 import { PdfTools } from './pdf-tools'
 import { YoutubeTools } from './youtube-tools'
+import { AppUpdateBar } from './app-updates'
 import './styles.css'
 
 type Overrides = Record<string, Partial<ConversionSettings>>
@@ -210,6 +211,7 @@ function App() {
         <div className="local-badge"><span className="online-dot" />{tab === 'youtube' ? 'Online downloads' : 'Local processing'}</div>
       </div>
     </header>
+    <AppUpdateBar busy={snapshot.files.some(isBusy) || adding || starting}/>
     <main className="workspace" hidden={tab !== 'converter'}>
       <header className="intro">
         <h1>File converter<span aria-hidden="true">.</span></h1>
@@ -330,7 +332,7 @@ function App() {
           </div>
         </aside>
       </div>
-      <footer className="workspace-footer"><span><Icon name="lock" size={13}/> Your original files stay untouched.</span><span className="version">Convert Everything v0.6.0</span></footer>
+      <footer className="workspace-footer"><span><Icon name="lock" size={13}/> Your original files stay untouched.</span></footer>
     </main>
     {pdfEntry && <div hidden={tab !== 'pdf'}>
       <PdfTools key={pdfEntry.revision} files={files} folder={folder} initialFile={pdfEntry.fileId}/>

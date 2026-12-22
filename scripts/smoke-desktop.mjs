@@ -94,7 +94,7 @@ async function launch() {
     env: runtimeEnv
   })
   const page = await app.firstWindow()
-  page.setDefaultTimeout(15_000)
+  page.setDefaultTimeout(30_000)
   await page.waitForURL(/^file:/)
   await page.context().setOffline(true)
   await app.evaluate(async ({ BrowserWindow }) => {
@@ -107,6 +107,18 @@ async function launch() {
   assert.equal(await app.evaluate(({ app }) => app.getName()), 'Convert Everything')
   assert.equal(await page.title(), 'Convert Everything')
   await page.getByText('Convert Everything', { exact: true }).waitFor()
+  const installedVersion = await app.evaluate(({ app }) => app.getVersion())
+  const update = await page.evaluate(() => window.convertEverything.getUpdateState())
+  assert.equal(update.currentVersion, installedVersion)
+  assert.notEqual(update.status, 'unavailable')
+  await page.getByRole('region', { name: 'App updates' }).getByText(`v${installedVersion}`, { exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Licenses', exact: true }).waitFor()
+  const notice = join(await app.evaluate(() => process.resourcesPath), 'licenses', 'THIRD_PARTY_NOTICES.txt')
+  assert.match(await readFile(notice, 'utf8'), /GPL-3\.0-only/)
+  await app.evaluate(({ shell }, expected) => {
+    shell.openPath = async path => path === expected ? '' : 'Unexpected license notice path'
+  }, notice)
+  await page.evaluate(() => window.convertEverything.openLicenses())
   return page
 }
 
@@ -548,10 +560,14 @@ try {
 } catch (error) {
   // Report the workflow failure even if Windows holds the scratch directory open.
   console.error(error)
+  if (app) {
+    const page = app.windows()[0]
+    if (page) console.error('Desktop state:', await page.evaluate(() => window.convertEverything.getState()).catch(() => null), await page.getByRole('alert').allTextContents().catch(() => []))
+  }
   throw error
 } finally {
   await app?.close()
   if (dirname(scratch) === tmpdir() && basename(scratch).startsWith('convert-everything-smoke-')) {
-    await rm(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 })
+    await rm(scratch, { recursive: true, force: true, maxRetries: 10, retryDelay: 250 })
   }
 }

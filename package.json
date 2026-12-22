@@ -1,9 +1,10 @@
 {
   "name": "convert-everything",
   "productName": "Convert Everything",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Convert files and edit PDFs locally on your desktop.",
   "author": "Convert Everything",
+  "license": "GPL-3.0-only",
   "main": "out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -14,10 +15,16 @@
     "prepare:media": "powershell.exe -NoProfile -NonInteractive -File scripts/prepare-media.ps1",
     "prepare:pdf": "powershell.exe -NoProfile -NonInteractive -File scripts/prepare-pdf.ps1",
     "prepare:youtube": "powershell.exe -NoProfile -NonInteractive -File scripts/prepare-youtube.ps1",
-    "dist:win": "npm run prepare:media && npm run prepare:pdf && npm run prepare:youtube && npm run build && electron-builder --win nsis --x64",
-    "test:desktop": "node scripts/smoke-desktop.mjs"
+    "prepare:licenses": "node scripts/prepare-licenses.mjs",
+    "dist:prepare": "npm run prepare:media && npm run prepare:pdf && npm run prepare:youtube && npm run prepare:licenses && npm run build",
+    "dist:win": "npm run dist:prepare && electron-builder --win nsis --x64 --publish never",
+    "dist:win:signed": "npm run dist:prepare && electron-builder --win nsis --x64 --publish never --config.win.forceCodeSigning=true",
+    "dist:sources": "node scripts/prepare-sources.mjs",
+    "test:desktop": "node scripts/smoke-desktop.mjs",
+    "test:updates": "node scripts/smoke-updates.mjs"
   },
   "dependencies": {
+    "electron-updater": "6.8.11",
     "saxes": "6.0.0",
     "sharp": "0.35.5",
     "yauzl": "3.4.0"
@@ -39,7 +46,15 @@
     "react-dom": "^19.2.0",
     "typescript": "~5.9.3",
     "vite": "^6.4.0",
-    "vitest": "^3.2.4"
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "semver@7": "7.8.6",
+    "cross-spawn@7": "7.1.2",
+    "minimatch@9": "11.0.21",
+    "minimatch@10": "11.0.21",
+    "plist": "5.0.1",
+    "tar": "8.1.12"
   },
   "private": true
 }
