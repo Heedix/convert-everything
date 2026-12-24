@@ -1,5 +1,5 @@
-Convert Everything 0.7.0 — software licenses and source code
-==========================================================
+Convert Everything software licenses and source code
+===================================================
 
 Convert Everything is licensed under the GNU General Public License, version 3
 (GPL-3.0-only). The full license is in Convert-Everything-GPL-3.0.txt.

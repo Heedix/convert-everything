@@ -208,6 +208,8 @@ h1 span { color: var(--purple); }
 .youtube-column { min-width: 0; }
 .youtube-link-panel input { width: 100%; margin-top: 7px; height: 39px; padding: 0 11px; border: 1px solid #d8d5e0; border-radius: 7px; color: var(--ink); }
 .youtube-link-panel input:hover { border-color: #a397bc; }
+.youtube-thumbnail { margin-top: 12px; }
+.youtube-thumbnail img:not([hidden]) { display: block; width: min(100%, 360px); aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; }
 .youtube-workspace .convert-button svg:last-child { margin-left: 0; }
 @media (max-width: 740px) {
   .youtube-workspace .youtube-column { display: block; }

@@ -2,24 +2,14 @@ import { spawn, execFile } from 'node:child_process'
 import { copyFile, mkdtemp, rm, stat } from 'node:fs/promises'
 import { delimiter, dirname, isAbsolute, join } from 'node:path'
 import type { YoutubeFormat } from '../shared/contracts'
+import { youtubeVideoId } from '../shared/youtube'
 
 export interface YoutubeTools { downloader: string; deno: string }
 
 export const missingYoutube = 'Install yt-dlp and Deno, then check again to enable YouTube downloads.'
 
 export function youtubeVideoURL(value: unknown): string {
-  if (typeof value !== 'string' || value.length > 2048) throw new Error('Enter a YouTube video link.')
-  let url: URL
-  try { url = new URL(value.trim()) } catch { throw new Error('Enter a valid YouTube video link.') }
-  if (url.protocol !== 'https:' || url.username || url.password || url.port) throw new Error('Enter an HTTPS YouTube video link.')
-  let id: string | null = null
-  if (url.hostname === 'youtu.be') id = url.pathname.slice(1)
-  else if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com'].includes(url.hostname)) {
-    if (url.pathname === '/watch') id = url.searchParams.get('v')
-    else id = /^\/(?:shorts|live|embed)\/([^/]+)\/?$/.exec(url.pathname)?.[1] ?? null
-  }
-  if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('Enter a link to one YouTube video.')
-  return 'https://www.youtube.com/watch?v=' + id
+  return 'https://www.youtube.com/watch?v=' + youtubeVideoId(value)
 }
 
 async function findExecutable(name: string, directory: string, override?: string): Promise<string | null> {

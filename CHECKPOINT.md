@@ -1,5 +1,13 @@
 # Convert Everything checkpoint
 
+## First stable release · 1.0.0
+
+The YouTube workspace shows the video's thumbnail after a supported link is entered. It loads the image from YouTube and keeps the download controls available if the image cannot load.
+
+All 61 regression tests passed, including LibreOffice. The Windows x64 packaged desktop smoke test passed, including thumbnail loading and failure handling. A separate live check confirmed that a real YouTube thumbnail appears and is removed when the field is cleared.
+
+The unsigned setup is `release/1.0.0/Convert-Everything-Setup-1.0.0-x64.exe` (238,472,963 bytes), with SHA-256 `acb800df4fb76156bfc744c4ffbcce62ba2f8dad38cb57c767793b02eb7ada0e`. The SHA-512 and size match `latest.yml`. The installer, update metadata, application source and verified third-party source materials accompany the `v1.0.0` release.
+
 ## First public release candidate · 22 December 2026
 
 Version 0.7.0 adds check, download, and restart-to-install controls for GitHub releases. The application is licensed under GPL-3.0-only. The Windows package includes an in-app license notice, npm and native library license texts, and the original FFmpeg and yt-dlp notices. The FFmpeg bundle is the pinned Windows x64 LGPL shared build `n9.1-55-g7b14643730-20261222`.

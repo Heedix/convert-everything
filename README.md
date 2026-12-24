@@ -16,7 +16,7 @@ Convert Everything is free software under the [GNU General Public License, versi
 
 ## Use the desktop app
 
-1. Run `release/0.7.0/Convert-Everything-Setup-0.7.0-x64.exe` or download the installer from [GitHub Releases](https://github.com/Heedix/convert-everything/releases), then open Convert Everything.
+1. Run `release/1.0.0/Convert-Everything-Setup-1.0.0-x64.exe` or download the installer from [GitHub Releases](https://github.com/Heedix/convert-everything/releases), then open Convert Everything.
 2. Drop files into the window, choose **Browse files**, or use **Import folder**. The queue shows each detected format and displays media duration when available.
 3. Choose a batch output or override it for individual files. In a mixed batch, check the output shown on each row. JPEG and WebP offer a quality setting, and JPEG also offers a background color for transparency.
 4. Choose an output folder and start conversion. For a single conversion, **Save as…** opens the Windows save dialog so you can also choose the filename. Jobs run one at a time, and media jobs show a percentage when the duration is known. Use the stop button to cancel a queued or running job, or the File Explorer button to reveal a finished file.
@@ -48,7 +48,7 @@ Enter page numbers and ranges such as `1-3, 5`. Previews support PDFs up to 64 M
 
 ## Download YouTube videos
 
-Open the **YouTube** tab, paste a link to an individual video or Short, choose **MP3** or **MP4**, and select an output folder. MP3 uses high-quality variable bitrate audio, and MP4 uses compatible H.264 video up to 1080p with audio when available. Jobs share the main conversion queue and can be cancelled. Videos are downloaded over the internet and converted locally using yt-dlp and FFmpeg.
+Open the **YouTube** tab and paste a link to an individual video or Short. The thumbnail loads from YouTube below the link field when available. Choose **MP3** or **MP4** and select an output folder. MP3 uses high-quality variable bitrate audio, and MP4 uses compatible H.264 video up to 1080p with audio when available. Jobs share the main conversion queue and can be cancelled. Videos are downloaded over the internet and converted locally using yt-dlp and FFmpeg.
 
 The Windows installer includes [yt-dlp 2026.12.12](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12) and [Deno 2.9.9](https://github.com/denoland/deno/releases/tag/v2.9.9), including the bundled yt-dlp third-party notices and Deno's upstream license. For a newer compatible executable, set `CONVERT_EVERYTHING_YTDLP` and `CONVERT_EVERYTHING_DENO` to their absolute paths before launching the app. Download material you have permission to save.
 
@@ -80,7 +80,7 @@ The update smoke test builds two Windows installers with an isolated application
 To exercise setup and uninstall on a Windows test machine, run the following from the project directory. The script installs under the current user's temporary directory, verifies Windows registration and shortcuts, runs the offline conversion through the native pickers, then uninstalls. It checks for an existing installation before starting.
 
 ```powershell
-.\scripts\smoke-installer.ps1 -Installer .\release\0.7.0\Convert-Everything-Setup-0.7.0-x64.exe
+.\scripts\smoke-installer.ps1 -Installer .\release\1.0.0\Convert-Everything-Setup-1.0.0-x64.exe
 ```
 
 ### Publish an update

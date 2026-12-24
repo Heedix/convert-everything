@@ -1,7 +1,7 @@
 {
   "name": "convert-everything",
   "productName": "Convert Everything",
-  "version": "0.7.0",
+  "version": "1.0.0",
   "description": "Convert files and edit PDFs locally on your desktop.",
   "author": "Convert Everything",
   "license": "GPL-3.0-only",

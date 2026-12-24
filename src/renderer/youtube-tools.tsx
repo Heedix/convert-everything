@@ -1,11 +1,30 @@
 import { useState } from 'react'
 import type { FileItem, OutputFolder, YoutubeFormat } from '../shared/contracts'
+import { youtubeVideoId } from '../shared/youtube'
 import { formatSize } from './file-options'
 import { Icon } from './visuals'
 
 const statusLabels = {
   ready: 'Ready', invalid: 'Unsupported', queued: 'Queued', running: 'Downloading',
   done: 'Completed', failed: 'Failed', cancelled: 'Cancelled',
+}
+
+function YoutubeThumbnail({ videoId }: { videoId: string }) {
+  const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading')
+
+  return <div className="youtube-thumbnail">
+    {status !== 'ready' && <p className="field-note" role="status">
+      {status === 'loading' ? 'Loading video thumbnail…' : 'Video thumbnail unavailable.'}
+    </p>}
+    {status !== 'unavailable' && <img
+      alt="YouTube video thumbnail"
+      src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+      referrerPolicy="no-referrer"
+      hidden={status === 'loading'}
+      onLoad={() => setStatus('ready')}
+      onError={() => setStatus('unavailable')}
+    />}
+  </div>
 }
 
 export function YoutubeTools({ files, folder, available }: { files: FileItem[]; folder: OutputFolder | null; available: boolean }) {
@@ -17,6 +36,10 @@ export function YoutubeTools({ files, folder, available }: { files: FileItem[]; 
   const api = window.convertEverything
   const busy = (file: FileItem) => file.status === 'queued' || file.status === 'running'
   const inactive = files.filter(file => !busy(file))
+  let videoId: string | undefined
+  if (url.trim()) {
+    try { videoId = youtubeVideoId(url) } catch { /* Wait for a complete video link. */ }
+  }
 
   async function perform(action: () => Promise<void>) {
     setError('')
@@ -56,6 +79,7 @@ export function YoutubeTools({ files, folder, available }: { files: FileItem[]; 
               <label htmlFor="youtube-url">YouTube URL</label>
               <input id="youtube-url" type="url" required value={url} onChange={event => setUrl(event.target.value)} placeholder="https://www.youtube.com/watch?v=…" disabled={starting}/>
               <p className="field-note">Supports individual videos, Shorts and share links. Download content you own or have permission to save.</p>
+              {videoId && <YoutubeThumbnail key={videoId} videoId={videoId}/>}
             </div>
           </div>
         </form>
